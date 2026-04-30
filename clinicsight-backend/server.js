@@ -26,6 +26,9 @@ app.use('/api/patients', require('./routes/patientRoutes'));
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use("/api/recentpatients", require("./routes/recentPatientRoutes"));
 app.use('/api/predict', require('./routes/predictRoutes'));
+// API docs (Swagger)
+const swaggerRouter = require('./docs/swagger');
+app.use('/api/docs', swaggerRouter);
 
 
 // Default route
