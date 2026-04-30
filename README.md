@@ -107,6 +107,19 @@ JWT_SECRET=your_jwt_secret
 PREDICT_SERVICE_URL=http://127.0.0.1:7000
 CORS_ORIGIN=http://localhost:3000
 
+🧭 Docker (local)
+Optionally run the whole stack with Docker Compose (backend, frontend, mongo):
+
+```bash
+docker-compose up --build
+```
+
+🛠️ CI
+A basic GitHub Actions workflow is included at `.github/workflows/ci.yml` to install dependencies and build the frontend on PRs/pushes.
+
+✅ Example `.env`
+See `.env.example` at project root for the variables we recommend setting.
+
 🎯 Project Goals
 
 ClinicSight aims to:
