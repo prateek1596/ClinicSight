@@ -2,25 +2,29 @@ const express = require('express');
 const axios = require('axios');
 const router = express.Router();
 
-router.post('/', async (req, res) => {
+const predictionServiceUrl = process.env.PREDICT_SERVICE_URL || 'http://127.0.0.1:7000';
+
+async function forwardPrediction(req, res, payload) {
   try {
-    const response = await axios.post('http://localhost:7000/predict', req.body);
-    res.json(response.data);
+    const response = await axios.post(`${predictionServiceUrl}/predict`, payload, {
+      timeout: 15000,
+    });
+    return res.json(response.data);
   } catch (error) {
     console.error('Prediction failed:', error.message);
-    res.status(500).json({ error: 'Model unavailable, please consult a doctor' });
+    return res.status(503).json({
+      error: 'Prediction service is unavailable. Start the ML service and try again.',
+    });
   }
+}
+
+router.post('/', async (req, res) => {
+  return forwardPrediction(req, res, req.body);
 });
 
 router.post("/symptoms", async (req, res) => {
-  try {
-    const { symptoms } = req.body;
-    const response = await axios.post("http://127.0.0.1:7000/predict", { symptoms }); // Flask server
-    res.json({ prediction: response.data.prediction });
-  } catch (err) {
-    console.error("Prediction error:", err.message);
-    res.status(500).json({ error: "Failed to get prediction" });
-  }
+  const { symptoms } = req.body;
+  return forwardPrediction(req, res, { symptoms });
 });
 
 module.exports = router;
