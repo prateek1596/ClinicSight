@@ -76,13 +76,12 @@ Generate confidence-based results
 The system is designed so that new datasets and models can be added easily.
 
 📂 Project Structure
-ClinicSight/
+ClinicSight3/
 │
-├── frontend/        # React UI
-├── backend/         # Node.js API
-├── ai_engine/       # Python ML models
-├── database/        # SQL or NoSQL schemas
-├── uploads/         # Patient images & reports
+├── clinicsight-frontend/   # React UI
+├── clinicsight-backend/    # Node.js API
+├── ml_model/               # Python ML integration
+├── data/                   # Datasets and exports
 └── README.md
 
 ⚙️ Installation & Setup
@@ -91,19 +90,22 @@ git clone https://github.com/prateek1596/ClinicSight3.git
 cd ClinicSight3
 
 2️⃣ Backend Setup
-cd backend
+cd clinicsight-backend
 npm install
 npm start
 
 3️⃣ Frontend Setup
-cd frontend
+cd clinicsight-frontend
 npm install
-npm run dev
+npm start
 
-4️⃣ AI Engine
-cd ai_engine
-pip install -r requirements.txt
-python app.py
+4️⃣ Required Environment Variables
+Create a `.env` file inside `clinicsight-backend` with:
+
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PREDICT_SERVICE_URL=http://127.0.0.1:7000
+CORS_ORIGIN=http://localhost:3000
 
 🎯 Project Goals
 
